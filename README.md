@@ -4,7 +4,7 @@
 
 ### About
 
-I'm studying in the Machine Learning Analyst diploma at NorQuest College in Edmonton. I came to ML from mechanical engineering and three years in sales and operations, most of it leading teams of 8 to 15 people, so I look for models that answer a real business question.
+I'm a Machine Learning Analyst diploma student at NorQuest College in Edmonton. I came to ML from mechanical engineering and three years in sales and operations, most of it leading teams of 8 to 15 people, so I look for models that answer a real business question.
 
 I care most about the unglamorous parts: features that only use information available at prediction time, evaluation against a simple baseline, and saying clearly what a result does not prove yet.
 
@@ -16,7 +16,7 @@ I care most about the unglamorous parts: features that only use information avai
 
 A CPU-only pipeline that picks topics, writes, voices and quality-checks short videos for three brands, with a human approving every post. The ML layer uses MiniLM sentence embeddings in ONNX Runtime, a duplicate threshold calibrated to cap false blocks at 5%, MMR ranking for diversity and a logistic-regression challenger that only ships if it beats the baseline on a time-ordered holdout.
 
-<sub>Built with AI pair-programming (Claude Code) under my direction. No audience metrics yet, so none are claimed.</sub>
+*Built with AI pair-programming (Claude Code) under my direction. No audience metrics yet, so none are claimed.*
 
 **[Open the repository →](https://github.com/Harshmahajann/AI-Media-Empire-ML)**
 
@@ -26,7 +26,7 @@ A CPU-only pipeline that picks topics, writes, voices and quality-checks short v
 
 Regression models trained on 234,512 service records from seven Go Auto dealerships (2021–2025). I worked on the modelling stage: lag features built only from information available at forecast time, imputation and encoding fitted on training rows only, and a comparison of Linear Regression, Random Forest and Gradient Boosting across four revenue targets with 290 cross-validation fits.
 
-<sub>Four-person team. Results come from a random test split; a time-based holdout is the next step.</sub>
+*Four-person team. Results come from a random test split; a time-based holdout is the next step.*
 
 **[Open the repository →](https://github.com/Harshmahajann/go-auto-service-revenue-forecasting)**
 
@@ -36,7 +36,7 @@ Regression models trained on 234,512 service records from seven Go Auto dealersh
 
 National Pollutant Release Inventory reports cleaned and joined into facility-year data for oil sands sites, with extraction-type labels that use only information available in each reporting year, log transforms for heavily skewed quantities (skewness 19.2 → 0.74) and a year-based train/validation/test split for next-year release and disposal targets.
 
-<sub>Three-person team. A Ridge model beat the last-known-amount baseline on 2022 validation, but with two rows per year that is a lead to test, not a result.</sub>
+*Three-person team. A Ridge model beat the last-known-amount baseline on 2022 validation, but with two rows per year that is a lead to test, not a result.*
 
 **[Open the repository →](https://github.com/Harshmahajann/npri-oil-sands-forecasting)**
 

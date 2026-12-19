@@ -4,7 +4,7 @@
 
 ### About
 
-I'm studying in the Machine Learning Analyst diploma at NorQuest College in Edmonton. I came to ML from mechanical engineering and three years in sales and operations, most of it leading teams of 8 to 15 people, so I look for models that answer a real business question.
+I'm a Machine Learning Analyst diploma student at NorQuest College in Edmonton. I came to ML from mechanical engineering and three years in sales and operations, most of it leading teams of 8 to 15 people, so I look for models that answer a real business question.
 
 I care most about the unglamorous parts: features that only use information available at prediction time, evaluation against a simple baseline, and saying clearly what a result does not prove yet.
 

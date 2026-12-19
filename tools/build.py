@@ -272,28 +272,28 @@ def build_card(pr: dict) -> str:
     sub = "".join(f'<text x="64" y="{214 + i * 36}" class="s" font-size="25" fill="{C["soft"]}">{esc(l)}</text>' for i, l in enumerate(sub_lines))
     # metric block
     metric_size = fit(pr["metric"], "display", 76, 330, 48)
-    label_lines = balanced(pr["metric_label"], "semi", 19, 330)[:2]
-    labels = "".join(f'<text x="64" y="{386 + i * 25}" class="s" font-size="19" fill="{C["text"]}">{esc(l)}</text>' for i, l in enumerate(label_lines))
-    note_y = 386 + len(label_lines) * 25 + 4
+    label_lines = balanced(pr["metric_label"], "semi", 21, 350)[:2]
+    labels = "".join(f'<text x="64" y="{388 + i * 27}" class="s" font-size="21" fill="{C["text"]}">{esc(l)}</text>' for i, l in enumerate(label_lines))
+    note_y = 388 + len(label_lines) * 27 + 2
     # chips, right column, wrapped
-    chips, cx, cy = [], 470, 318
+    chips, cx, cy = [], 476, 318
     for t in pr["tags"]:
-        tw = measure(t, "semi", 18) + 32
+        tw = measure(t, "semi", 20) + 34
         if cx + tw > 1140:
-            cx, cy = 470, cy + 52
-        chips.append(f'<rect x="{cx}" y="{cy}" width="{tw:.0f}" height="38" rx="19" fill="{C["bg2"]}" stroke="{C["line"]}" stroke-width="1.5"/>'
-                     f'<text x="{cx + tw / 2:.1f}" y="{cy + 25}" text-anchor="middle" class="s" font-size="18" fill="{C["soft"]}">{esc(t)}</text>')
+            cx, cy = 476, cy + 56
+        chips.append(f'<rect x="{cx}" y="{cy}" width="{tw:.0f}" height="42" rx="21" fill="{C["bg2"]}" stroke="{C["line"]}" stroke-width="1.5"/>'
+                     f'<text x="{cx + tw / 2:.1f}" y="{cy + 28}" text-anchor="middle" class="s" font-size="20" fill="{C["soft"]}">{esc(t)}</text>')
         cx += tw + 12
     body = frame(W, H, uid) + f"""
 <g opacity=".9">{motif}</g>
-<text x="64" y="86" class="s" font-size="16" letter-spacing="3" fill="{C['cyan']}">{esc(pr['kicker'])}</text>
+<text x="64" y="86" class="s" font-size="18" letter-spacing="3" fill="{C['cyan']}">{esc(pr['kicker'])}</text>
 <text x="62" y="160" class="d" font-size="{title_size}" fill="{C['text']}" letter-spacing="-.5">{esc(pr['title'])}</text>
 {sub}
 <line x1="64" y1="292" x2="1136" y2="292" stroke="{C['line']}" stroke-width="1.5"/>
 <text x="60" y="356" class="d" font-size="{metric_size}" fill="url(#{uid}accent)">{esc(pr['metric'])}</text>
 {labels}
-<text x="64" y="{note_y + 18}" class="s" font-size="17" fill="{C['mute']}">{esc(pr['metric_note'])}</text>
-<line x1="430" y1="318" x2="430" y2="440" stroke="{C['line']}" stroke-width="1.5"/>
+<text x="64" y="{note_y + 18}" class="s" font-size="19" fill="{C['soft']}" fill-opacity=".8">{esc(pr['metric_note'])}</text>
+<line x1="440" y1="318" x2="440" y2="446" stroke="{C['line']}" stroke-width="1.5"/>
 {''.join(chips)}"""
     return svg(W, H, f"{pr['title']}: {pr['subtitle']}", (defs, body), ["display", "semi"])
 
@@ -390,7 +390,7 @@ def build_readme(has_stats: bool) -> str:
         feat.append(
             f'<a href="{url}"><img src="assets/projects/{pr["id"]}.svg" width="100%" alt="{esc(pr["title"])}: {esc(pr["subtitle"])}"></a>\n\n'
             f"{pr['summary']}\n\n"
-            f"<sub>{pr['note']}</sub>\n\n"
+            f"*{pr['note']}*\n\n"
             f"**[Open the repository →]({url})**\n")
     more = "\n".join(f"- **[{m['title']}](https://github.com/{login}/{m['repo']})** · {m['line']}" for m in DATA["more"])
     show = DATA["profile"].get("show_stats", True)
