@@ -1,0 +1,157 @@
+{
+  "profile": {
+    "login": "Harshmahajann",
+    "name": "Harsh Mahajan",
+    "tagline": "Machine Learning & AI Engineering",
+    "meta": "ML Analyst Diploma · NorQuest College · Edmonton, AB",
+    "stats_exclude_repos": [
+      "EasyGo-transportation",
+      "simple-welcome-app",
+      "Harshmahajann"
+    ],
+    "show_contributions": false,
+    "show_stats": false
+  },
+  "featured": [
+    {
+      "id": "ai-media-empire",
+      "repo": "AI-Media-Empire-ML",
+      "kicker": "PERSONAL PROJECT  ·  ML SYSTEM",
+      "title": "AI Media Empire",
+      "subtitle": "Local-first ML topic selection for an automated short-video pipeline",
+      "metric": "0.945",
+      "metric_label": "ROC-AUC, duplicate-topic detection",
+      "metric_note": "vs 0.738 for a lexical baseline",
+      "tags": [
+        "Python",
+        "ONNX Runtime",
+        "NumPy",
+        "Embeddings",
+        "GitHub Actions"
+      ],
+      "motif": "graph",
+      "summary": "A CPU-only pipeline that picks topics, writes, voices and quality-checks short videos for three brands, with a human approving every post. The ML layer uses MiniLM sentence embeddings in ONNX Runtime, a duplicate threshold calibrated to cap false blocks at 5%, MMR ranking for diversity and a logistic-regression challenger that only ships if it beats the baseline on a time-ordered holdout.",
+      "note": "Built with AI pair-programming (Claude Code) under my direction. No audience metrics yet, so none are claimed."
+    },
+    {
+      "id": "go-auto",
+      "repo": "go-auto-service-revenue-forecasting",
+      "kicker": "TEAM PROJECT  ·  NORQUEST CMPT 3830",
+      "title": "Go Auto Service Revenue",
+      "subtitle": "Forecasting monthly service revenue for seven dealerships",
+      "metric": "−46%",
+      "metric_label": "mean absolute error vs last-month baseline",
+      "metric_note": "Gradient Boosting · test R² 0.83",
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "Gradient Boosting",
+        "pandas",
+        "Power BI"
+      ],
+      "motif": "forecast",
+      "summary": "Regression models trained on 234,512 service records from seven Go Auto dealerships (2021–2025). I worked on the modelling stage: lag features built only from information available at forecast time, imputation and encoding fitted on training rows only, and a comparison of Linear Regression, Random Forest and Gradient Boosting across four revenue targets with 290 cross-validation fits.",
+      "note": "Four-person team. Results come from a random test split; a time-based holdout is the next step."
+    },
+    {
+      "id": "npri-oil-sands",
+      "repo": "npri-oil-sands-forecasting",
+      "kicker": "TEAM PROJECT  ·  NORQUEST CMPT 2400",
+      "title": "Oil Sands Release Forecasting",
+      "subtitle": "Mined vs in-situ facilities, from Canada's NPRI open data",
+      "metric": "981K",
+      "metric_label": "NPRI records cleaned, 2000–2024",
+      "metric_note": "reduced to 340 facility-year rows",
+      "tags": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Ridge regression",
+        "Open data"
+      ],
+      "motif": "bars",
+      "summary": "National Pollutant Release Inventory reports cleaned and joined into facility-year data for oil sands sites, with extraction-type labels that use only information available in each reporting year, log transforms for heavily skewed quantities (skewness 19.2 → 0.74) and a year-based train/validation/test split for next-year release and disposal targets.",
+      "note": "Three-person team. A Ridge model beat the last-known-amount baseline on 2022 validation, but with two rows per year that is a lead to test, not a result."
+    }
+  ],
+  "more": [
+    {
+      "repo": "Machine_Learning_Practicals",
+      "title": "Machine Learning Practicals",
+      "line": "Course lab: a k-NN wine-quality classifier with EDA, feature scaling and model evaluation."
+    },
+    {
+      "repo": "machine-learning-portfolio-",
+      "title": "ML Foundations Log",
+      "line": "Daily NumPy and pandas practice: broadcasting, masking, joins, pivots, missing data and SQLite."
+    },
+    {
+      "repo": "Linkup",
+      "title": "Linkup",
+      "line": "A small pygame game made for a LinkedIn career-fair lab."
+    }
+  ],
+  "repo_meta": {
+    "AI-Media-Empire-ML": {
+      "description": "Local-first ML topic selection for an automated short-video pipeline: ONNX MiniLM embeddings, calibrated duplicate detection (ROC-AUC 0.945), MMR ranking. CPU-only.",
+      "topics": [
+        "machine-learning",
+        "embeddings",
+        "onnxruntime",
+        "ranking",
+        "mlops",
+        "python"
+      ]
+    },
+    "go-auto-service-revenue-forecasting": {
+      "description": "Team case study: forecasting monthly dealership service revenue with Gradient Boosting (46% lower MAE than a last-month baseline). NorQuest CMPT 3830.",
+      "topics": [
+        "machine-learning",
+        "regression",
+        "forecasting",
+        "scikit-learn",
+        "gradient-boosting",
+        "case-study"
+      ]
+    },
+    "npri-oil-sands-forecasting": {
+      "description": "Team case study: forecasting next-year oil sands releases and disposals from Canada's NPRI open data, mined vs in-situ. NorQuest CMPT 2400.",
+      "topics": [
+        "machine-learning",
+        "open-data",
+        "environmental-data",
+        "ridge-regression",
+        "pandas",
+        "case-study"
+      ]
+    },
+    "Machine_Learning_Practicals": {
+      "description": "Machine learning course labs: k-NN classification, feature scaling, generalization and model evaluation.",
+      "topics": [
+        "machine-learning",
+        "jupyter-notebook",
+        "scikit-learn",
+        "model-evaluation"
+      ]
+    },
+    "machine-learning-portfolio-": {
+      "description": "Daily ML foundations log: NumPy and pandas practice, joins, pivots, missing data, SQLite.",
+      "topics": [
+        "numpy",
+        "pandas",
+        "python",
+        "data-analysis",
+        "learning-in-public"
+      ]
+    },
+    "Linkup": {
+      "description": "A small pygame game made for a LinkedIn career-fair lab.",
+      "topics": [
+        "python",
+        "pygame",
+        "game",
+        "student-project"
+      ]
+    }
+  }
+}
