@@ -64,7 +64,7 @@ def font(key: str) -> tuple[str, TTFont]:
         opts.layout_features = ["kern", "liga", "tnum"]
         opts.name_IDs = ["*"]
         opts.notdef_outline = True
-        f = TTFont(path)
+        f = TTFont(path, recalcTimestamp=False)
         sub = subset.Subsetter(opts)
         sub.populate(text=CHARSET)
         sub.subset(f)
@@ -405,17 +405,17 @@ def main() -> None:
     ap.add_argument("--no-stats", action="store_true")
     a = ap.parse_args()
     (ASSETS / "projects").mkdir(parents=True, exist_ok=True)
-    (ASSETS / "banner.svg").write_text(build_banner(), encoding="utf8")
+    (ASSETS / "banner.svg").write_text(build_banner(), encoding="utf8", newline="\n")
     for pr in DATA["featured"]:
-        (ASSETS / "projects" / f"{pr['id']}.svg").write_text(build_card(pr), encoding="utf8")
+        (ASSETS / "projects" / f"{pr['id']}.svg").write_text(build_card(pr), encoding="utf8", newline="\n")
     has_stats = (ASSETS / "stats.svg").exists()
     if not a.no_stats and DATA["profile"].get("show_stats", True):
         try:
-            (ASSETS / "stats.svg").write_text(build_stats(collect_stats()), encoding="utf8")
+            (ASSETS / "stats.svg").write_text(build_stats(collect_stats()), encoding="utf8", newline="\n")
             has_stats = True
         except Exception as e:  # keep the last good card if the API is unavailable
             print("stats skipped:", e)
-    (ROOT / "README.md").write_text(build_readme(has_stats), encoding="utf8")
+    (ROOT / "README.md").write_text(build_readme(has_stats), encoding="utf8", newline="\n")
     print("built:", ", ".join(p.name for p in sorted(ASSETS.rglob("*.svg")) if "icons" not in p.parts))
 
 
