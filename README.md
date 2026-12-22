@@ -16,7 +16,7 @@ I care most about the unglamorous parts: features that only use information avai
 
 A CPU-only pipeline that picks topics, writes, voices and quality-checks short videos for three brands, with a human approving every post. The ML layer uses MiniLM sentence embeddings in ONNX Runtime, a duplicate threshold calibrated to cap false blocks at 5%, MMR ranking for diversity and a logistic-regression challenger that only ships if it beats the baseline on a time-ordered holdout.
 
-*Built with AI pair-programming (Claude Code) under my direction. No audience metrics yet, so none are claimed.*
+*No audience metrics yet, so none are claimed.*
 
 **[Open the repository →](https://github.com/Harshmahajann/AI-Media-Empire-ML)**
 
